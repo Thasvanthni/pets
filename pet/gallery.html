@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Gallery</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="gallery.html">Gallery</a>
+    </nav>
+</header>
+
+<section class="content">
+    <h2>Meet Our Lovely Pets</h2>
+
+    <!-- CAROUSEL START -->
+    <div class="carousel">
+        <img id="slide" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRR9zuO0YkH8WS5u-75aT9uB0FVjSGGrNGuVQ&s" alt="Adoptable pets">
+    </div>
+
+    <div class="carousel-buttons">
+        <button onclick="prev()">Previous</button>
+        <button onclick="next()">Next</button>
+    </div>
+    <!-- CAROUSEL END -->
+
+</section>
+
+<footer>
+    <p>© 2025 Pet Adoption Center</p>
+</footer>
+
+<script>
+let images = [
+    "images/pet1.jpg",
+    "images/pet2.jpg",
+    "images/pet3.jpg",
+    "images/pet4.jpg",
+    "images/pet5.jpg",
+    "images/pet6.jpg"
+];
+
+let index = 0;
+
+function next() {
+    index = (index + 1) % images.length;
+    document.getElementById("slide").src = images[index];
+}
+
+function prev() {
+    index = (index - 1 + images.length) % images.length;
+    document.getElementById("slide").src = images[index];
+}
+</script>
+
+</body>
+</html>
